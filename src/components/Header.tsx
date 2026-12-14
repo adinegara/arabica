@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from '@/components/NavLink';
 import arabicaLogo from '@/assets/arabica-logo.svg';
 import { Moon, Sun, Globe } from 'lucide-react';
 import { useTheme } from 'next-themes';
@@ -67,18 +67,21 @@ const Header = () => {
             <span className="sr-only">{t('toggleTheme')}</span>
           </Button>
           
-          <Link
+          <NavLink
             to="/"
+            end
             className="pill-btn text-xs"
+            activeClassName="pill-btn-primary border-primary"
           >
             {t('home')}
-          </Link>
-          <Link
+          </NavLink>
+          <NavLink
             to="/pegon"
             className="pill-btn text-xs"
+            activeClassName="pill-btn-primary border-primary"
           >
             {t('pegon')}
-          </Link>
+          </NavLink>
         </div>
       </div>
     </header>
