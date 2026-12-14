@@ -9,7 +9,8 @@ export const translations = {
     
     // Hero
     tagline: 'Arabic to Latin, simplified.',
-    
+    heroIntro: 'Arabica is a free online tool for Arabic transliteration — convert Arabic script into readable Latin text instantly. Type or paste Arabic and get customizable Arabic-to-Latin transliteration.',
+
     // Transliterator
     arabicText: 'Arabic Text',
     latinText: 'Latin Text',
@@ -119,6 +120,7 @@ export const translations = {
     // Pegon
     pegon: 'Pegon',
     pegonTagline: 'Latin Indonesian to Arabic Pegon script.',
+    pegonIntro: 'Arabica Pegon converts Latin Indonesian text into Arabic Pegon script and back. A free online Pegon transliteration and conversion tool for students, researchers, and the pesantren community.',
     pegonOutput: 'Pegon Output',
     pegonPlaceholder: 'Type Indonesian text here',
     pegonOutputPlaceholder: 'Pegon script will appear here...',
@@ -150,6 +152,7 @@ export const translations = {
     
     // Hero
     tagline: 'Arab ke Latin, lebih mudah.',
+    heroIntro: 'Arabica adalah alat transliterasi Arab ke Latin online gratis. Ketik atau tempel tulisan Arab dan dapatkan hasil transliterasi Latin secara instan serta dapat disesuaikan.',
     
     // Transliterator
     arabicText: 'Teks Arab',
@@ -260,6 +263,7 @@ export const translations = {
     // Pegon
     pegon: 'Pegon',
     pegonTagline: 'Konversi huruf Latin Indonesia ke aksara Arab Pegon.',
+    pegonIntro: 'Arabica Pegon mengonversi teks Latin bahasa Indonesia ke aksara Arab Pegon dan sebaliknya. Alat transliterasi dan konversi Pegon online gratis untuk pelajar, peneliti, dan kalangan pesantren.',
     pegonOutput: 'Hasil Pegon',
     pegonPlaceholder: 'Ketik teks Indonesia di sini',
     pegonOutputPlaceholder: 'Aksara Pegon akan muncul di sini...',
