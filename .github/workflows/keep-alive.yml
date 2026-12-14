@@ -1,0 +1,48 @@
+name: Supabase Keep Alive
+
+# Prevents the Supabase free-tier project from auto-pausing after 7 days of
+# inactivity by sending a lightweight read request on a cron schedule.
+# Runs externally (GitHub) so it works even if the project is idle.
+
+on:
+  schedule:
+    # Every 3 days at 06:17 UTC. Well under the 7-day pause window, with
+    # margin for GitHub's occasional scheduled-run delays.
+    - cron: "17 6 */3 * *"
+  workflow_dispatch: {} # allow manual runs from the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_ANON_KEY:-}" ]; then
+            echo "::error::SUPABASE_URL and SUPABASE_ANON_KEY secrets must be set."
+            exit 1
+          fi
+
+          # Strip any trailing slash from the URL.
+          base="${SUPABASE_URL%/}"
+          url="${base}/rest/v1/pegon_baku?select=id&limit=1"
+
+          echo "Pinging ${base}/rest/v1/pegon_baku ..."
+          code=$(curl -sS -o /tmp/resp.txt -w "%{http_code}" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            "$url")
+
+          echo "HTTP status: $code"
+          echo "Response: $(cat /tmp/resp.txt)"
+
+          # 200 = read ok. 401/403 (RLS) still reach the DB and count as
+          # activity, so they keep the project awake and are treated as success.
+          case "$code" in
+            200|401|403) echo "Keep-alive ping succeeded (status $code)." ;;
+            *) echo "::error::Unexpected status $code"; exit 1 ;;
+          esac
