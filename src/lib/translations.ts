@@ -143,6 +143,17 @@ export const translations = {
     bakuSubmitSuccessDesc: 'Your suggestion will be reviewed shortly.',
     bakuSubmitError: 'Submit Failed',
     bakuSubmitErrorDesc: 'Failed to submit. Please try again.',
+
+    // Review Status
+    reviewApprovedTitle: 'Word approved',
+    reviewApprovedDesc: 'The suggestion is now live in the Pegon Baku word list.',
+    reviewRejectedTitle: 'Word rejected',
+    reviewRejectedDesc: 'The suggestion has been removed.',
+    reviewInvalidTitle: 'Invalid review link',
+    reviewInvalidDesc: 'This link is incomplete or malformed. Open it again from the review email.',
+    reviewErrorTitle: 'Something went wrong',
+    reviewErrorDesc: 'The review could not be saved. Please try the link again later.',
+    reviewBackToPegon: 'Back to Pegon',
   },
   id: {
     // Header
@@ -286,6 +297,17 @@ export const translations = {
     bakuSubmitSuccessDesc: 'Usulan Anda akan ditinjau segera.',
     bakuSubmitError: 'Gagal Mengirim',
     bakuSubmitErrorDesc: 'Gagal mengirim. Silakan coba lagi.',
+
+    // Review Status
+    reviewApprovedTitle: 'Kata disetujui',
+    reviewApprovedDesc: 'Usulan kini tampil di daftar kata Pegon Baku.',
+    reviewRejectedTitle: 'Kata ditolak',
+    reviewRejectedDesc: 'Usulan telah dihapus.',
+    reviewInvalidTitle: 'Tautan tinjauan tidak valid',
+    reviewInvalidDesc: 'Tautan ini tidak lengkap atau rusak. Buka kembali dari email tinjauan.',
+    reviewErrorTitle: 'Terjadi kesalahan',
+    reviewErrorDesc: 'Tinjauan gagal disimpan. Silakan coba tautan ini lagi nanti.',
+    reviewBackToPegon: 'Kembali ke Pegon',
   },
 } as const;
 

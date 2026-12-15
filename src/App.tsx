@@ -8,6 +8,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { TransliterationRulesProvider } from "@/contexts/TransliterationRulesContext";
 import Index from "./pages/Index";
 import Pegon from "./pages/Pegon";
+import ReviewStatus from "./pages/ReviewStatus";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/pegon" element={<Pegon />} />
+                <Route path="/review-status" element={<ReviewStatus />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
